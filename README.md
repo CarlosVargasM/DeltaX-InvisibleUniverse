@@ -2,6 +2,8 @@
 Interactive LiDAR visualization, immersive digital twins and real-time environmental experiences for DeltaX.
 
 
+Página: https://carlosvargasm.github.io/DeltaX-InvisibleUniverse/ — la aplicación de `index.html`, sin descargarla.
+
 ## Prototipo autónomo — v0.1
 
 Experiencia visual original para Windows, preparada para la demostración no comercial de DeltaX en Panamá. No requiere servidor, instalación de dependencias ni conexión a Internet.
