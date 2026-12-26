@@ -20,7 +20,7 @@ Referencia: [LD19 Development Manual V2.5](https://botland.store/img/art/inne/21
 
 ### Pruebas
 
-Ejecutar `node test-core.cjs` (Node.js, sin dependencias). Valida sintaxis, lógica gráfica con canvas simulado, cambios de escena, recorrido, exhibición, separación de datos, trama fragmentada, CRC, ruido y cruce de 360 grados. La validación visual en navegador real y la prueba física de USB no se han realizado en este entorno.
+Ejecutar `node test-core.cjs` (Node.js, sin dependencias). Valida sintaxis, lógica gráfica con canvas simulado, cambios de escena, recorrido, exhibición, separación de datos, trama fragmentada, CRC, ruido y cruce de 360 grados. La página se comprobó en Chromium el 26 de diciembre de 2026; la prueba física de USB sigue pendiente.
 
 ### Próximas etapas
 
