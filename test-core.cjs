@@ -1,0 +1,15 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+const script=html.split('<script>')[1].split('</script>')[0];new vm.Script(script);
+const nodes=new Map(); const classes=()=>{let s=new Set();return{toggle:(k,v)=>v===undefined?(s.has(k)?(s.delete(k),false):(s.add(k),true)):v?(s.add(k),true):(s.delete(k),false),add:k=>s.add(k),remove:k=>s.delete(k),contains:k=>s.has(k)}};
+let draws=0;const ctx=new Proxy({createRadialGradient:()=>({addColorStop(){}})},{get:(obj,k)=>obj[k]??(()=>{draws++})});
+const el=(id)=>({id,textContent:'',disabled:false,value:'230400',classList:classes(),addEventListener(){},getBoundingClientRect:()=>({width:1000,height:700,left:0,top:0}),getContext:()=>ctx,dataset:{}});
+for(const [,id] of html.matchAll(/id="([^"]+)"/g))nodes.set(id,el(id));
+const buttons=['tree','molecule','earth','radar'].map(s=>({...el(s),dataset:{scene:s}}));let nextFrame;
+const context={document:{getElementById:id=>nodes.get(id),querySelectorAll:()=>buttons,addEventListener(){},body:el('body')},window:{},navigator:{},performance:{now:()=>100},requestAnimationFrame:fn=>{nextFrame=fn},devicePixelRatio:1,Date,Math,Map,console,TextEncoder};
+vm.createContext(context);vm.runInContext(script,context);
+assert.match(nodes.get('sourceText').textContent,/SIMULADA/);assert.equal(nodes.get('csv').disabled,true);
+for(let i=0;i<buttons.length;i++){buttons[i].onclick();nextFrame(100+i*100);assert.equal(buttons[i].classList.contains('active'),true)}assert.ok(draws>100);
+nodes.get('auto').onclick();assert.match(nodes.get('auto').textContent,/Detener/);nodes.get('auto').onclick();nodes.get('exhibit').onclick();assert.equal(context.document.body.classList.contains('exhibit'),true);nodes.get('exhibit').onclick();
+const hits=[];const {LDParser,crc8}=context.window;const parser=new LDParser((points,stamp,speed)=>hits.push({points,stamp,speed}));const p=new Uint8Array(47);const put=(idx,v)=>{p[idx]=v&255;p[idx+1]=v>>8};p[0]=0x54;p[1]=0x2c;put(2,3600);put(4,35500);for(let i=0;i<12;i++){put(6+3*i,1234+i);p[8+3*i]=128}put(42,500);put(44,123);p[46]=crc8(p,46);const bad=p.slice();bad[7]^=1;parser.feed([0,12,0x54,0x00]);parser.feed(bad);parser.feed(p.slice(0,9));parser.feed(p.slice(9));assert.equal(parser.good,1);assert.equal(parser.bad,1);assert.equal(hits[0].points.length,12);assert.equal(hits[0].points[0].distance,1234);assert.equal(hits[0].points[11].angle,5);assert.equal(hits[0].stamp,123);assert.equal(hits[0].speed,3600);assert.equal(crc8(new TextEncoder().encode('123456789')),0xc3);
+console.log('PASS: syntax, scene render logic (mock canvas), 4 scenes, auto, exhibition, demo label, CSV disabled, noise, fragmented frames, CRC rejection, angle wrap and CRC reference vector.');
