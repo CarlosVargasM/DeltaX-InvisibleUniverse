@@ -9,7 +9,7 @@ Objetivo: demostración e investigación no comercial. La experiencia debe funci
 | Radar360 | Prototipo: parser LD, visualización polar y CSV | Hardware real LD06/LD19/STL-19P; confirmar modelo y velocidad |
 | ParticleUniverse | Prototipo: árbol, CO₂ y planeta animados; entrada del cursor o proximidad | Prueba presencial y calibración de interacción |
 | InteractiveTouch | Planificado | Plano de detección, calibración de pantalla y seguimiento estable de múltiples zonas |
-| Scan3D | Planificado | Soporte mecánico, pose/rotación, calibración y registro ICP |
+| Scan3D | Implementado (experimental): visor WebGL, USB, pose fija/inercial y WebXR; CSV/PLY/JSON | Montaje rígido, calibración, captura física, ARCore y comparación de precisión |
 | ForestVision | Planificado | Diámetro de tronco con referencia física y error de medición; 3D, altura y volumen requieren otros datos |
 | DigitalEarth | Planificado | CesiumJS/Giro3D y datos predescargados autorizados de Panamá; coordenadas y procedencia |
 | Nature4D | Planificado | Nubes de puntos fechadas y alineadas; análisis de cambios no simulado |
