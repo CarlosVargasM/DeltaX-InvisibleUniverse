@@ -36,7 +36,7 @@ Este módulo es una aplicación web local original, integrada sin sustituir Rada
 | [ARCore](https://developers.google.com/ar/develop) / WebXR | Seguimiento espacial móvil a través del navegador compatible. No se incluye el SDK nativo. |
 | [RTAB-Map](https://github.com/introlab/rtabmap) | Referencia para registro/SLAM futuro; no se presenta como integrado. |
 
-El motor gráfico WebGL propio no necesita acceso a CDN. No se incorporó código externo de licencias dudosas. La ruta de adquisición física no está probada y solo se declara perfil LD06/LD19; STL-19P requiere verificar exactamente protocolo, velocidad y equipo.
+El motor gráfico propio WebGL, con proyección 3D por Canvas/CPU como respaldo, no necesita acceso a CDN. En CPU se muestrean hasta 110.000 puntos para visualización; el original se conserva íntegro. El modo inmersivo WebXR sigue requiriendo WebGL. No se incorporó código externo de licencias dudosas. La ruta de adquisición física no está probada y solo se declara perfil LD06/LD19; STL-19P requiere verificar exactamente protocolo, velocidad y equipo.
 
 ## Calidad y trazabilidad
 
