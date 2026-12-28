@@ -24,6 +24,12 @@ Referencia: [LD19 Development Manual V2.5](https://botland.store/img/art/inne/21
 
 Ejecutar `node test-core.cjs` (Node.js, sin dependencias). Valida sintaxis, lógica gráfica con canvas simulado, cambios de escena, recorrido, exhibición, separación de datos, trama fragmentada, CRC, ruido y cruce de 360 grados. La página se comprobó en Chromium el 26 de diciembre de 2026; la prueba física de USB sigue pendiente.
 
+## Scan3D · escaneo manual experimental
+
+[Abrir Scan3D](./scan3d/index.html) · [Instrucciones y validación](./scan3d/README.md).
+
+Visor WebGL con captura LD06/LD19 por USB, reconstrucción de planos mediante inclinación manual, orientación del teléfono en punto fijo y seguimiento WebXR experimental (Android/ARCore compatible). Conserva el prototipo artístico original. Sin servomotor ni ESP32 obligatorio. El escáner distingue simulaciones, capturas del puerto y archivos importados; la precisión, adaptadores y compatibilidad móvil quedan pendientes de prueba física.
+
 ### Próximas etapas
 
 Ver [PLAN_PANAMA.md](./PLAN_PANAMA.md). Los demás módulos e integraciones están planificados, no implementados. No se ha copiado software externo en este prototipo.
